@@ -104,7 +104,7 @@ export const SITE_META = {
   scholarUrl:
     "https://scholar.google.com.br/citations?hl=pt-BR&user=4Xqzvs8AAAAJ",
   leetcodeUrl: "https://leetcode.com/u/mmuramatsu/",
-  resumeUrl: "/Mario-Muramatsu-Resume.pdf",
+  resumeUrl: "/Mario-Muramatsu-Junior-Resume.pdf",
   copyright:
     "© 2026 Mario Muramatsu Júnior — Full-Stack • Applied AI • Systems",
 } as const;

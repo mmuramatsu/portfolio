@@ -31,7 +31,7 @@ Live domain: [mmuramatsu.com](https://mmuramatsu.com)
 ```text
 .
 ├── public/
-│   ├── Mario-Muramatsu-Resume.pdf
+│   ├── Mario-Muramatsu-Junior-Resume.pdf
 │   └── images/
 │       └── repos/               # Screenshots from public repositories
 ├── src/

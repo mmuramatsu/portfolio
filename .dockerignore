@@ -15,6 +15,7 @@ npm-debug.log*
 .gitignore
 .gitattributes
 .agents
+AGENTS.md
 .vscode
 .idea
 README.md
