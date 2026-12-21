@@ -313,7 +313,7 @@ export const PROJECTS: ProjectItem[] = [
     eyebrow: "WEBRTC / RUST / TAURI V2",
     meta: "TypeScript • Rust • Selective P2P Mesh",
     period: "Nov – Dec 2026",
-    status: "Open Source",
+    status: "Open Source · Live",
     tier: "flagship",
     featured: true,
     homeGrid: true,
@@ -327,6 +327,10 @@ export const PROJECTS: ProjectItem[] = [
     previewSummary:
       "Selective P2P mesh (near-zero idle bandwidth), borderless Rust capture via Google libwebrtc, direct WASAPI process-tree audio isolation, and Docker + Coturn. Open case study",
     links: [
+      {
+        label: "Live Demo",
+        href: "https://live.mmuramatsu.com",
+      },
       {
         label: "GitHub Repository",
         href: "https://github.com/mmuramatsu/RibbitLive",
