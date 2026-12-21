@@ -1,0 +1,16 @@
+services:
+  portfolio:
+    container_name: portfolio-web
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-contact@mmuramatsu.com}
+    restart: unless-stopped
+    ports:
+      # Bound to loopback so host Caddy reverse-proxies HTTPS traffic cleanly
+      - "127.0.0.1:${PORT:-3002}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0

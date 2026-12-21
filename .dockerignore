@@ -1,0 +1,23 @@
+# Dependencies & build artifacts
+node_modules
+.next
+out
+build
+npm-debug.log*
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# VCS & local tooling
+.git
+.gitignore
+.gitattributes
+.agents
+.vscode
+.idea
+README.md
+LICENSE
+*.tsbuildinfo
+next-env.d.ts
