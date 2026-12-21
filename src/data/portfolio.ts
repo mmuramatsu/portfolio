@@ -141,7 +141,7 @@ export const HERO_PROFILE = {
     { label: "Systems & Biosignals", percentage: 86 },
   ] satisfies ProgressMetric[],
   terminalLines: [
-    "$ mario.run portfolio",
+    "$ mmuramatsu.run portfolio",
     "role: rd_software_eng @ ime_usp",
     "stack: python + rust + typescript",
     "focus: fullstack + ai + biosignals",
