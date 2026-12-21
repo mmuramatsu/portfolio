@@ -9,7 +9,7 @@ services:
     restart: unless-stopped
     ports:
       # Bound to loopback so host Caddy reverse-proxies HTTPS traffic cleanly
-      - "127.0.0.1:${PORT:-3002}:3000"
+      - "127.0.0.1:${PORT:-3003}:3000"
     environment:
       NODE_ENV: production
       PORT: 3000

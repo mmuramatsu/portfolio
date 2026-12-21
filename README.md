@@ -13,7 +13,7 @@ Live domain: [mmuramatsu.com](https://mmuramatsu.com)
   - **`/` (Home):** Hero & profile focus card, 4-pillar Skills & Tools matrix, Developer Info & verified metrics, Top 3 Featured Case Studies, Top 6 Selected Projects with category filtering and hover preview trays, Execution Timeline (`2017 – Present`), and Contact footer with one-click email copy.
   - **`/projects` (Full Catalog):** Interactive category filters and tech search across all 15 engineering systems, open-source repositories, commercial products, and academic contributions organized into 3 tiers.
   - **`/projects/[slug]` (Static Case Studies):** Statically generated (`generateStaticParams`) deep dives covering Problem, Architecture, Key Features, Outcome, Tech Stack, KPIs, and repository/DOI links.
-- **Production Docker Setup:** Multi-stage `node:22-slim` Next.js `standalone` container running as a non-root user, bound to `127.0.0.1:3002` for reverse-proxying behind Caddy.
+- **Production Docker Setup:** Multi-stage `node:22-slim` Next.js `standalone` container running as a non-root user, bound to `127.0.0.1:3003` for reverse-proxying behind Caddy.
 
 ---
 
@@ -85,7 +85,7 @@ npm run build
    cp .env.example .env
    ```
 
-2. Build and start the container (bound to `127.0.0.1:3002` by default):
+2. Build and start the container (bound to `127.0.0.1:3003` by default):
 
    ```bash
    docker compose up -d --build
@@ -95,7 +95,7 @@ npm run build
 
    ```caddyfile
    mmuramatsu.com {
-       reverse_proxy 127.0.0.1:3002
+       reverse_proxy 127.0.0.1:3003
    }
 
    www.mmuramatsu.com {
@@ -107,7 +107,7 @@ npm run build
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
-| `PORT` | `3002` | Host loopback port mapped to container port `3000` |
+| `PORT` | `3003` | Host loopback port mapped to container port `3000` |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | `contact@mmuramatsu.com` | Contact email displayed in the footer (applied at build time) |
 
 ---
