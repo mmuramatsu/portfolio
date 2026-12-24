@@ -898,6 +898,8 @@ export const PROJECTS: ProjectItem[] = [
     theme: "dark",
     categories: ["Research", "AI & ML"],
     coverVariant: "kuzushiji",
+    image: "/images/repos/kuzushiji.png",
+    imageFit: "contain-light",
     featuredDescription:
       "Peer-reviewed paper published at ENIAC 2019 evaluating Convolutional Neural Network architectures on complex historical handwritten Japanese Kuzushiji ideograms.",
     gridDescription:

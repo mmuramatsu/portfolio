@@ -176,7 +176,9 @@ export function ProjectCover({
           ? "object-cover object-[center_18%] transition-transform duration-300 group-hover:scale-[1.03]"
           : project.imageFit === "avatar"
             ? "object-contain pt-2 transition-transform duration-300 group-hover:scale-[1.04]"
-            : "object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]";
+            : project.imageFit === "contain-light"
+              ? "object-contain p-2 mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.02]"
+              : "object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]";
 
     return (
       <div className={`relative h-full w-full overflow-hidden ${bgClass}`}>
