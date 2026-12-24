@@ -89,7 +89,7 @@ export interface TimelineMilestone {
 export const SITE_META = {
   name: "Mario Muramatsu Júnior",
   fullName: "Mario Muramatsu Júnior",
-  location: "Americana, São Paulo, Brazil",
+  location: "São Paulo, Brazil",
   languages: "Portuguese (Native) · English (Professional)",
   roleEyebrow: "M.SC. COMPUTER SCIENCE (USP) / FULL-STACK • APPLIED AI • SYSTEMS",
   heroLead:
@@ -1037,7 +1037,7 @@ export const PROJECTS: ProjectItem[] = [
 export const ABOUT_PROFILE = {
   portrait: "/images/about-portrait.png",
   name: SITE_META.fullName,
-  bio: "M.Sc. in Computer Science (USP) and B.Sc. (UNESP) based in Americana, São Paulo, Brazil. R&D Software Engineer at IME-USP building full-stack, applied AI, and biosignal systems. Portuguese (Native) & English (Professional).",
+  bio: "M.Sc. in Computer Science (USP) and B.Sc. (UNESP) based in São Paulo, Brazil. R&D Software Engineer at IME-USP building full-stack, applied AI, and biosignal systems. Portuguese (Native) & English (Professional).",
   actions: [
     { label: "Contact me", href: "/#contact", external: false, download: false },
     {
