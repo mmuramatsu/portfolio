@@ -60,6 +60,13 @@ export interface ProjectItem {
   coverVariant: ProjectCoverVariant;
   image?: string;
   imageFit?: "cover" | "contain-dark" | "contain-light" | "avatar";
+  detailMedia?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    caption?: string;
+  };
   featuredDescription: string;
   gridDescription: string;
   previewSummary: string;
@@ -626,6 +633,14 @@ export const PROJECTS: ProjectItem[] = [
     theme: "dark",
     categories: ["Systems"],
     coverVariant: "sigil",
+    detailMedia: {
+      src: "/images/repos/sigil-demo.gif",
+      alt: "Sigil Rust CLI live demo scanning files and detecting magic-number extension mismatches",
+      width: 980,
+      height: 560,
+      caption:
+        "Live CLI demo — parallel magic-number verification and mismatch summary",
+    },
     featuredDescription:
       "High-performance pure Rust CLI validating file integrity by matching binary magic numbers against declared extensions using a Trie and parallel directory scans.",
     gridDescription:

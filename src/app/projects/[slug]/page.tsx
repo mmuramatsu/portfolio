@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FooterSection } from "@/components/FooterSection";
@@ -126,14 +127,38 @@ export default async function ProjectDetailPage({
             </div>
           </header>
 
-          {/* Visual cover */}
-          <div className="mt-10 overflow-hidden rounded-[24px] border border-[#f6f1e724] shadow-[0px_24px_50px_rgba(0,0,0,0.35)]">
-            <div className="relative h-[240px] w-full sm:h-[360px]">
-              <ProjectCover
-                project={project}
-                sizes="(max-width: 1040px) 100vw, 1040px"
-              />
-            </div>
+          {/* Visual cover or dedicated detail demo media */}
+          <div className="mt-10 overflow-hidden rounded-[24px] border border-[#f6f1e724] bg-[#0e1412] shadow-[0px_24px_50px_rgba(0,0,0,0.35)]">
+            {project.detailMedia ? (
+              <figure className="flex flex-col">
+                <div className="relative w-full bg-[#0b0f0e]">
+                  <Image
+                    src={project.detailMedia.src}
+                    alt={project.detailMedia.alt}
+                    width={project.detailMedia.width}
+                    height={project.detailMedia.height}
+                    unoptimized={project.detailMedia.src.endsWith(".gif")}
+                    priority
+                    className="block h-auto w-full"
+                  />
+                </div>
+                {project.detailMedia.caption && (
+                  <figcaption className="flex items-center justify-between gap-3 border-t border-[#f6f1e724] bg-[#151c19] px-5 py-3 font-mono text-[11px] tracking-[0.04em] text-[#a9b3aa]">
+                    <span>{project.detailMedia.caption}</span>
+                    <span className="shrink-0 rounded-full border border-[#d99a2b55] bg-[#d99a2b14] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#d99a2b]">
+                      GIF
+                    </span>
+                  </figcaption>
+                )}
+              </figure>
+            ) : (
+              <div className="relative h-[240px] w-full sm:h-[360px]">
+                <ProjectCover
+                  project={project}
+                  sizes="(max-width: 1040px) 100vw, 1040px"
+                />
+              </div>
+            )}
           </div>
 
           {/* Metrics strip — Cream parchment tiles */}

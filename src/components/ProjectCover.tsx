@@ -182,6 +182,7 @@ export function ProjectCover({
           src={project.image}
           alt={`${project.title} preview`}
           fill
+          unoptimized={project.image.endsWith(".gif")}
           sizes={sizes}
           className={imgClass}
         />
