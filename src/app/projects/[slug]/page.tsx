@@ -225,25 +225,59 @@ export default async function ProjectDetailPage({
               <h2 className="font-mono text-[12px] font-semibold tracking-[1.44px] uppercase text-[#d99a2b]">
                 02 / ARCHITECTURE
               </h2>
-              <ol className="relative flex flex-col gap-4 border-l-2 border-[#d99a2b52] pl-6">
-                {project.caseStudy.architecture.map((step, index) => (
-                  <li
-                    key={step}
-                    className="relative rounded-[18px] border border-[#f6f1e724] bg-[#151c19] p-5"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="absolute -left-[32px] top-[22px] size-[12px] rounded-full bg-[#d99a2b] shadow-[0px_0px_0px_5px_rgba(217,154,43,0.14)]"
-                    />
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#d99a2b]">
-                      Step 0{index + 1}
-                    </span>
-                    <p className="mt-1 font-sans text-[16px] leading-[1.6] text-[#f6f1e7]/90">
-                      {step}
-                    </p>
-                  </li>
-                ))}
-              </ol>
+              <div className="flex flex-col gap-6">
+                <ol className="relative flex flex-col gap-4 border-l-2 border-[#d99a2b52] pl-6">
+                  {project.caseStudy.architecture.map((step, index) => (
+                    <li
+                      key={step}
+                      className="relative rounded-[18px] border border-[#f6f1e724] bg-[#151c19] p-5"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute -left-[32px] top-[22px] size-[12px] rounded-full bg-[#d99a2b] shadow-[0px_0px_0px_5px_rgba(217,154,43,0.14)]"
+                      />
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#d99a2b]">
+                        Step 0{index + 1}
+                      </span>
+                      <p className="mt-1 font-sans text-[16px] leading-[1.6] text-[#f6f1e7]/90">
+                        {step}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+
+                {project.caseStudy.architectureMedia && (
+                  <figure className="overflow-hidden rounded-[20px] border border-[#f6f1e724] bg-[#151c19] shadow-[0px_18px_40px_rgba(0,0,0,0.25)]">
+                    <div
+                      className={`p-4 sm:p-6 ${
+                        project.caseStudy.architectureMedia.lightSurface
+                          ? "bg-[#f8f6f0]"
+                          : "bg-[#0b0f0e]"
+                      }`}
+                    >
+                      <Image
+                        src={project.caseStudy.architectureMedia.src}
+                        alt={project.caseStudy.architectureMedia.alt}
+                        width={project.caseStudy.architectureMedia.width}
+                        height={project.caseStudy.architectureMedia.height}
+                        unoptimized={project.caseStudy.architectureMedia.src.endsWith(
+                          ".gif"
+                        )}
+                        className={`mx-auto block h-auto w-full max-w-[780px] ${
+                          project.caseStudy.architectureMedia.lightSurface
+                            ? "mix-blend-multiply"
+                            : ""
+                        }`}
+                      />
+                    </div>
+                    {project.caseStudy.architectureMedia.caption && (
+                      <figcaption className="border-t border-[#f6f1e724] bg-[#151c19] px-5 py-3 font-mono text-[11px] tracking-[0.04em] text-[#a9b3aa]">
+                        {project.caseStudy.architectureMedia.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                )}
+              </div>
             </section>
 
             {/* 03 / Key Features */}

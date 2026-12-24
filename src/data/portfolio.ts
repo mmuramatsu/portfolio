@@ -86,6 +86,14 @@ export interface ProjectItem {
     overview: string;
     problem: string;
     architecture: string[];
+    architectureMedia?: {
+      src: string;
+      alt: string;
+      width: number;
+      height: number;
+      caption?: string;
+      lightSurface?: boolean;
+    };
     features: string[];
     impact: string;
     stack: string[];
@@ -922,9 +930,18 @@ export const PROJECTS: ProjectItem[] = [
       problem:
         "Centuries of classical Japanese documents are written in cursive Kuzushiji script that most modern readers cannot decipher, characterized by extreme stylistic variance and non-standardized character strokes.",
       architecture: [
-        "Image preprocessing and dataset structuring for high-variance historical Kuzushiji character classes.",
-        "Comparative training and evaluation of Convolutional Neural Network (CNN) architectures for multi-class cursive ideogram recognition.",
+        "Image preprocessing and dataset structuring for 28×28 grayscale Kuzushiji-MNIST historical cursive character classes.",
+        "Custom CNN architecture: two ReLU convolutional stages (32 filters 4×4 followed by 64 filters 7×7), 2×2 average pooling, dropout regularization (p = 0.25 and p = 0.50), and fully connected dense layers (5184×256 ReLU → output layer).",
       ],
+      architectureMedia: {
+        src: "/images/repos/kuzushiji2.png",
+        alt: "CNN model architecture diagram from the ENIAC 2019 paper showing 28x28x1 input, 32 4x4 filters, 64 7x7 filters, 2x2 average pooling, dropout, and dense layers",
+        width: 1962,
+        height: 1362,
+        caption:
+          "Figure 3 (ENIAC 2019 paper) — Proposed CNN architecture for Kuzushiji character classification",
+        lightSurface: true,
+      },
       features: [
         "Empirical benchmark of CNN generalization on non-standardized handwritten characters.",
         "Indexed in international scientific literature with Google Scholar citation (H-index 1).",
