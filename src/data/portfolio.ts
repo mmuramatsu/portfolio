@@ -59,14 +59,23 @@ export interface ProjectItem {
   categories: Exclude<ProjectCategory, "All">[];
   coverVariant: ProjectCoverVariant;
   image?: string;
-  imageFit?: "cover" | "contain-dark" | "contain-light" | "avatar";
-  detailMedia?: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-    caption?: string;
-  };
+  imageFit?: "cover" | "cover-top" | "contain-dark" | "contain-light" | "avatar";
+  detailMedia?:
+    | {
+        type: "image";
+        src: string;
+        alt: string;
+        width: number;
+        height: number;
+        caption?: string;
+      }
+    | {
+        type: "embed";
+        embedUrl: string;
+        externalUrl: string;
+        title: string;
+        caption?: string;
+      };
   featuredDescription: string;
   gridDescription: string;
   previewSummary: string;
@@ -215,13 +224,31 @@ export const PROJECTS: ProjectItem[] = [
     theme: "light",
     categories: ["Research", "Systems"],
     coverVariant: "waseda",
+    image: "/images/repos/dry-airec.webp",
+    imageFit: "cover-top",
+    detailMedia: {
+      type: "embed",
+      embedUrl:
+        "https://drive.google.com/file/d/1lYZypLrsyybgV40ivKabxsFn_4dxhhVy/preview",
+      externalUrl:
+        "https://drive.google.com/file/d/1lYZypLrsyybgV40ivKabxsFn_4dxhhVy/view?usp=sharing",
+      title:
+        "Dry-AIREC humanoid robot demo operated via Heart Rate Variability HMI at Waseda University",
+      caption:
+        "Live lab demo — operating the Dry-AIREC humanoid robot via the HRV Human-Machine Interface (Waseda University, Tokyo)",
+    },
     featuredDescription:
       "Real-time Human-Machine Interface built at Waseda University (Tokyo) to teleoperate the Dry-AIREC humanoid robot from live Heart Rate Variability streams.",
     gridDescription:
       "Low-latency asynchronous HMI translating continuous cardiac HRV signals into real-time humanoid robotic control commands in Tokyo.",
     previewSummary:
       "Built at Waseda University for the Dry-AIREC humanoid robot: real-time physiological streaming, signal mapping, and embedded control optimization. Open case study",
-    links: [],
+    links: [
+      {
+        label: "Watch Demo Video",
+        href: "https://drive.google.com/file/d/1lYZypLrsyybgV40ivKabxsFn_4dxhhVy/view?usp=sharing",
+      },
+    ],
     caseStudy: {
       overview:
         "During an international research internship at Waseda University in Tokyo, Japan, I worked at the intersection of biosignal processing and humanoid robotics to design and implement a custom Human-Machine Interface (HMI) for the Dry-AIREC humanoid robot.",
@@ -634,6 +661,7 @@ export const PROJECTS: ProjectItem[] = [
     categories: ["Systems"],
     coverVariant: "sigil",
     detailMedia: {
+      type: "image",
       src: "/images/repos/sigil-demo.gif",
       alt: "Sigil Rust CLI live demo scanning files and detecting magic-number extension mismatches",
       width: 980,

@@ -129,7 +129,34 @@ export default async function ProjectDetailPage({
 
           {/* Visual cover or dedicated detail demo media */}
           <div className="mt-10 overflow-hidden rounded-[24px] border border-[#f6f1e724] bg-[#0e1412] shadow-[0px_24px_50px_rgba(0,0,0,0.35)]">
-            {project.detailMedia ? (
+            {project.detailMedia?.type === "embed" ? (
+              <figure className="flex flex-col">
+                <div className="relative aspect-video w-full bg-[#0b0f0e]">
+                  <iframe
+                    src={project.detailMedia.embedUrl}
+                    title={project.detailMedia.title}
+                    allow="autoplay; fullscreen"
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    className="h-full w-full border-0"
+                  />
+                </div>
+                {project.detailMedia.caption && (
+                  <figcaption className="flex flex-wrap items-center justify-between gap-3 border-t border-[#f6f1e724] bg-[#151c19] px-5 py-3 font-mono text-[11px] tracking-[0.04em] text-[#a9b3aa]">
+                    <span>{project.detailMedia.caption}</span>
+                    <a
+                      href={project.detailMedia.externalUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="shrink-0 rounded-full border border-[#d99a2b55] bg-[#d99a2b14] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#d99a2b] transition-colors hover:bg-[#d99a2b] hover:text-[#0b0f0e]"
+                    >
+                      Open Video ↗
+                    </a>
+                  </figcaption>
+                )}
+              </figure>
+            ) : project.detailMedia?.type === "image" ? (
               <figure className="flex flex-col">
                 <div className="relative w-full bg-[#0b0f0e]">
                   <Image
