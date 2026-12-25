@@ -198,7 +198,7 @@ export const DEVELOPER_INFO = {
   ],
   heading: "Developer info",
   summary:
-    "Software Engineer and M.Sc. in Computer Science (University of São Paulo, FAPESP Fellow) currently working as an R&D Software Engineer at IME-USP building cross-platform multimodal biosignal analytics software. My background spans international robotics HMI research at Waseda University (Tokyo), commercial full-stack product delivery (NFreader), native Rust/WebRTC desktop applications, and end-to-end applied machine learning systems.",
+    "Software Engineer and M.Sc. in Computer Science (University of São Paulo, FAPESP Fellow) currently working as an R&D Software Engineer at IME-USP building cross-platform multimodal biosignal analytics software. My background spans international robotics HMI research under Japan's JST Moonshot Goal 3 program at Waseda University (Tokyo), commercial full-stack product delivery (NFreader), native Rust/WebRTC desktop applications, and end-to-end applied machine learning systems.",
   kpis: [
     { value: "15", label: "Projects, repos & publications" },
     { value: "73%", label: "HRV choice-model accuracy (M.Sc.)" },
@@ -222,10 +222,10 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: "waseda-dry-airec-hmi",
     title: "Dry-AIREC Robot HRV Interface",
-    eyebrow: "WASEDA UNIVERSITY, TOKYO / ROBOTICS / HMI",
-    meta: "Robotics • Real-Time HMI • Tokyo, Japan",
+    eyebrow: "WASEDA UNIVERSITY, TOKYO / JST MOONSHOT GOAL 3 / HMI",
+    meta: "JST Moonshot • ROS / Gazebo • Polar H10 • Tokyo",
     period: "2023 (1 month)",
-    status: "International Research Internship",
+    status: "JST Moonshot Goal 3 · Waseda",
     tier: "flagship",
     featured: true,
     homeGrid: true,
@@ -241,53 +241,59 @@ export const PROJECTS: ProjectItem[] = [
       externalUrl:
         "https://drive.google.com/file/d/1lYZypLrsyybgV40ivKabxsFn_4dxhhVy/view?usp=sharing",
       title:
-        "Dry-AIREC humanoid robot demo operated via Heart Rate Variability HMI at Waseda University",
+        "Dry-AIREC humanoid robot demo operated via Heart Rate Variability HMI at Waseda University (JST Moonshot Goal 3)",
       caption:
-        "Live lab demo — operating the Dry-AIREC humanoid robot via the HRV Human-Machine Interface (Waseda University, Tokyo)",
+        "Live lab demo — operating the Dry-AIREC humanoid robot in ROS/Gazebo via live Polar H10 HRV signals (Waseda University, Tokyo · JST Moonshot Goal 3)",
     },
     featuredDescription:
-      "Real-time Human-Machine Interface built at Waseda University (Tokyo) to teleoperate the Dry-AIREC humanoid robot from live Heart Rate Variability streams.",
+      "Non-invasive Heart Rate Variability Human-Machine Interface developed at Waseda University (Tokyo) under Japan's JST Moonshot Goal 3 program to control the Dry-AIREC humanoid robot.",
     gridDescription:
-      "Low-latency asynchronous HMI translating continuous cardiac HRV signals into real-time humanoid robotic control commands in Tokyo.",
+      "JST Moonshot Goal 3 robotics research at Prof. Shigeki Sugano's lab (Tokyo): real-time Polar H10 HRV streaming and ROS/Gazebo control for the Dry-AIREC humanoid robot.",
     previewSummary:
-      "Built at Waseda University for the Dry-AIREC humanoid robot: real-time physiological streaming, signal mapping, and embedded control optimization. Open case study",
+      "Developed at Waseda University under Japan's JST Moonshot R&D Program (Goal 3): non-invasive Polar H10 HRV signal control driving Dry-AIREC via ROS & Gazebo. Open case study",
     links: [
       {
         label: "Watch Demo Video",
         href: "https://drive.google.com/file/d/1lYZypLrsyybgV40ivKabxsFn_4dxhhVy/view?usp=sharing",
       },
+      {
+        label: "JST Moonshot Goal 3",
+        href: "https://www.jst.go.jp/moonshot/en/program/goal3/",
+      },
     ],
     caseStudy: {
       overview:
-        "During an international research internship at Waseda University in Tokyo, Japan, I worked at the intersection of biosignal processing and humanoid robotics to design and implement a custom Human-Machine Interface (HMI) for the Dry-AIREC humanoid robot.",
+        "Developed during an international research internship at Prof. Shigeki Sugano's laboratory at Waseda University (Tokyo, Japan) as part of a collaboration between IME-USP and Japan's JST (Japan Science and Technology Agency) Moonshot R&D Program — Goal 3 ('Realization of AI robots that autonomously learn, adapt to their environment, evolve in intelligence, and act alongside human beings by 2050'). The project explores a novel, non-invasive Human-Machine Interface (HMI) driven purely by Heart Rate Variability (HRV) to control the Dry-AIREC humanoid robot.",
       problem:
-        "Translating noisy, continuous physiological telemetry (Heart Rate Variability) into reliable robotic actuation requires deterministic low-latency data ingestion, robust noise filtering, and responsive asynchronous control loops that never block real-time robot execution.",
+        "Traditional brain-machine and human-machine interfaces rely on EEG, fMRI, fNIRS, or invasive ECoG—technologies limited by high hardware cost, low signal-to-noise ratio, strict immobility requirements, and the fact that they ignore brain–body interoceptive feedback loops. Bridging human physiological intent to assistive robotics demands a low-cost, wearable, high-SNR alternative capable of real-time closed-loop control.",
       architecture: [
-        "Continuous cardiac signal acquisition and real-time HRV feature extraction from wearable telemetry streams.",
-        "Asynchronous low-latency communication pipeline decoupling biosignal preprocessing from robot motion command dispatch.",
-        "Threshold- and state-based mapping layer converting physiological state transitions into safe Dry-AIREC teleoperation commands.",
-        "Embedded-ready data processing optimizations minimizing loop jitter and end-to-end actuation latency.",
+        "Non-invasive wearable cardiac acquisition via a Polar H10 ECG/RR-interval sensor—delivering orders-of-magnitude higher signal-to-noise ratio than scalp EEG at a fraction of the cost and setup complexity.",
+        "Real-time preprocessing pipeline filtering ectopic beats, skin-contact noise, and QRS artifacts while extracting sliding-window time- and frequency-domain HRV metrics.",
+        "Intent modulation layer leveraging conscious HRV changes (guided breathing and cognitive-state shifts such as resting vs. mental arithmetic) to generate reliable directional/state control signals.",
+        "Asynchronous Python + ROS communication pipeline translating live HRV telemetry into Dry-AIREC humanoid joint and motion commands validated inside Gazebo physics simulation.",
       ],
       features: [
-        "Real-time Heart Rate Variability (HRV) signal ingestion and sliding-window analysis.",
-        "Custom Human-Machine Interface tailored for the Dry-AIREC humanoid platform.",
-        "Non-blocking asynchronous transport layer bridging physiological data and robotic control.",
-        "Embedded execution optimizations designed for predictable real-time responsiveness.",
+        "Associated with Japan's JST Moonshot R&D Program (Goal 3) under Project Manager Prof. Shigeki Sugano at Waseda University.",
+        "Non-invasive, low-cost HRV-only Human-Machine Interface designed with accessibility and assistive healthcare applications in mind.",
+        "Real-time Polar H10 telemetry ingestion integrated directly with ROS and Gazebo Dry-AIREC humanoid simulation.",
+        "Decoupled low-latency asynchronous control loop with ectopic-beat filtering and embedded-ready processing optimizations.",
       ],
       impact:
-        "Delivered a working physiological teleoperation interface for Waseda University's humanoid robotics lab, demonstrating practical cross-disciplinary integration between human psychophysiology and real-time robotic control.",
+        "Demonstrated end-to-end proof-of-concept physiological control of the Dry-AIREC humanoid robot in ROS/Gazebo using live Polar H10 HRV signals—advancing non-invasive, low-cost HMI research for assistive robotics and human-symbiotic AI under JST Moonshot Goal 3.",
       stack: [
         "Python",
-        "Real-Time Streaming",
-        "Async Pipelines",
+        "ROS",
+        "Gazebo",
+        "Polar H10 / BLE",
         "HRV Signal Processing",
+        "Async Pipelines",
         "Humanoid Robotics",
-        "HMI",
+        "JST Moonshot Goal 3",
       ],
       metrics: [
-        { label: "Host Institution", value: "Waseda Univ." },
-        { label: "Location", value: "Tokyo, JP" },
-        { label: "Target Platform", value: "Dry-AIREC" },
+        { label: "Program", value: "JST Moonshot" },
+        { label: "Host Lab", value: "Waseda (Tokyo)" },
+        { label: "Robot Platform", value: "Dry-AIREC" },
       ],
     },
   },
@@ -1153,11 +1159,11 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
   },
   {
     period: "2023 (1 month)",
-    title: "Research Intern — Robotics & HMI",
-    organization: "Waseda University · Tokyo, Japan",
+    title: "Research Intern — Robotics & HMI (JST Moonshot Goal 3)",
+    organization: "Waseda University · Prof. Shigeki Sugano Lab · Tokyo, Japan",
     description:
-      "Designed and implemented a real-time Human-Machine Interface (HMI) teleoperating the Dry-AIREC humanoid robot from live Heart Rate Variability streams over low-latency asynchronous pipelines optimized for embedded execution.",
-    tags: ["Robotics", "HMI", "Real-Time", "Tokyo"],
+      "Developed a non-invasive Heart Rate Variability Human-Machine Interface associated with Japan's JST Moonshot R&D Program (Goal 3), connecting live Polar H10 cardiac telemetry to ROS/Gazebo motion control for the Dry-AIREC humanoid robot.",
+    tags: ["JST Moonshot", "ROS / Gazebo", "Polar H10", "HMI", "Tokyo"],
     accent: "sage",
   },
   {
